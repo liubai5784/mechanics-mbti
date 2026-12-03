@@ -1,6 +1,6 @@
 # 力学 MBTI
 
-测试入口：https://mbti.escfpig.cn/
+测试入口：https://liubai5784.github.io/mechanics-mbti/
 
 可在微信浏览器打开的12题校园趣味测试，纯静态，无后端，首页先展示测试说明，点击「开始测试」后答题，不要求登录或填写学号、班级，不上传答案。
 
