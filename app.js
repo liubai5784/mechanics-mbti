@@ -13,12 +13,12 @@
   window.MechanicsQuiz={score,data};
   const courseFor=type=>data.courses.find(c=>c.types.includes(type));
   function top(){window.scrollTo(0,0);app.focus({preventScroll:true});}
-  function courseVisual(c){
-    if(c.image)return `<img src="${escape(c.image)}" alt="${escape(c.name)}人格图鉴" loading="lazy" width="960" height="960">`;
+  function courseVisual(c, lazy=false){
+    if(c.image)return `<img src="${escape(c.image)}" alt="${escape(c.name)} · ${escape(c.types[0])} 人格图鉴" loading="${lazy?'lazy':'eager'}" decoding="async" width="${c.imageWidth}" height="${c.imageHeight}">`;
     const [type]=c.types;
     return `<span class="course-tile" style="--tile-accent:${c.color}"><b>${escape(type)}</b><span>${escape(data.profiles[type][0])}</span></span>`;
   }
-  function gallery(){return '<div class="section-head"><h2>16 门课程，16 种人格</h2><p>点击卡片，查看完整人格图鉴 ↗</p></div><div class="gallery">'+data.courses.map((c,i)=>`<button class="course-thumb" data-course="${escape(c.id)}" aria-label="查看${escape(c.name)}图鉴">${courseVisual(c)}<strong>${String(i+1).padStart(2,'0')} / ${escape(c.name)}</strong><small>${escape(c.types[0])} · ${escape(data.profiles[c.types[0]][0])}</small></button>`).join('')+'</div>';}
+  function gallery(){return '<div class="section-head"><h2>16 门课程，16 种人格</h2><p>点击卡片，查看完整人格图鉴 ↗</p></div><div class="gallery">'+data.courses.map((c,i)=>`<button class="course-thumb" data-course="${escape(c.id)}" aria-label="查看${escape(c.name)}图鉴">${courseVisual(c,true)}<strong>${String(i+1).padStart(2,'0')} / ${escape(c.name)}</strong><small>${escape(c.types[0])} · ${escape(data.profiles[c.types[0]][0])}</small></button>`).join('')+'</div>';}
   function bindGallery(){app.querySelectorAll('[data-course]').forEach(b=>b.addEventListener('click',()=>imageDialog(data.courses.find(c=>c.id===b.dataset.course))));}
   function home(){
     footer.hidden=true;

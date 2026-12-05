@@ -16,3 +16,7 @@ img{height:auto}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero>fi
 .atlas-detail{padding:.2rem .8rem;text-align:center}
 .atlas-detail h2{margin:.85rem 0 .4rem}
 .atlas-detail p{margin:.65rem 0}
+
+/* Landscape atlas art must keep both the heading and the bottom text visible. */
+.result-art img,#image-dialog img{height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
+.course-thumb img{height:auto;aspect-ratio:16/10;object-fit:contain;object-position:center;background:var(--paper)}
