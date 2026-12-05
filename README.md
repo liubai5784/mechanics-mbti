@@ -1,4 +1,4 @@
-# 力学 MBTI
+# 学科人格测试
 
 测试入口：https://liubai5784.github.io/mechanics-mbti/
 
